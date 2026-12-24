@@ -3,26 +3,18 @@ import '../styles/about.css';
 
 function About() {
   return (
-    <section className="about-page">
-      <h2 data-aos="fade-in">About Me</h2>
-      <div className="about-content">
-        <p data-aos="fade-up" data-aos-delay="100">
-          I'm John Garnsey, a dedicated professional with a fervent enthusiasm for continuous learning and professional growth. 
-          Deeply ingrained in a familial tradition of computer proficiency, I am committed to honing my skills in cybersecurity with the aim of contributing to global safety initiatives. 
-          Eager to engage with like-minded individuals, forge meaningful connections, and tackle challenges head-on.
-        </p>
-        <a
-          href="/Resume-John Garnsey.pdf"
-          download="Resume-John Garnsey.pdf"
-          className="btn btn-gradient"
-          data-aos="fade-up"
-          data-aos-delay="200"
-        >
-          Download Resume
-        </a>
+    <section className="about-page" id="about">
+      <div className="about-mark" data-aos="fade-right">
+        <span>Curious</span><strong>by<br />nature.</strong><span>Careful by design.</span>
+      </div>
+      <div className="about-content" data-aos="fade-up">
+        <p className="eyebrow">A LITTLE ABOUT ME</p>
+        <h2>Learning never really stops.</h2>
+        <p>I’m John Garnsey, a technology professional focused on growing my skills in cybersecurity and software development. I enjoy understanding how systems fit together, solving practical problems, and making things clearer and safer to use.</p>
+        <p>This portfolio is a living record of that work: projects, lessons, and the ideas I’m exploring next.</p>
+        <a href="/Resume-John Garnsey.pdf" download="Resume-John Garnsey.pdf" className="btn btn-outline">Download my resume ↓</a>
       </div>
     </section>
   );
 }
-
 export default About;

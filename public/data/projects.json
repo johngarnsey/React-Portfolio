@@ -5,7 +5,7 @@
       "description": "A network port scanner with integrated vulnerability detection capabilities.",
       "techStack": ["Python", "Security", "Networking"],
       "github": "https://github.com/johngarnsey/secureport-scanner",
-      "image": "/project1.png"
+      "image": "/project1v2.jpg"
     },
     {
       "id": 2,
@@ -13,7 +13,7 @@
       "description": "A portfolio website built with React to showcase projects and skills.",
       "techStack": ["React", "JavaScript", "CSS"],
       "github": "https://github.com/johngarnsey/react-portfolio",
-      "image": "/project2.png"
+      "image": "/project2v2.jpg"
     },
     {
         "id": 3,
@@ -21,7 +21,7 @@
         "description": "A Windows file encryption program built to showcase skills and concepts.",
         "techStack": ["Python", "C#", "PowerShell"],
         "github": "https://github.com/johngarnsey/Ecryption-Decryption-Project",
-        "image": "/project3.png"
+        "image": "/project3v2.jpg"
       }
   ]
   

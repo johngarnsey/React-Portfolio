@@ -1,29 +1,21 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import '../styles/main.css';
 
 function Home() {
   return (
-    <div className="home-page">
-      <section className="hero gradient-hero">
-        <h1 data-aos="zoom-in">Hi, I'm John Garnsey</h1>
-        <p data-aos="fade-up" data-aos-delay="100">
-          A passionate developer building secure and user-friendly applications.
-        </p>
-        <div className="hero-buttons" data-aos="slide-up" data-aos-delay="200">
-          <Link to="/projects" className="btn btn-gradient">
-            View My Work
-          </Link>
-          <Link to="/contact" className="btn">
-            Get in Touch
-          </Link>
-        </div>
-        <blockquote className="quote-box" data-aos="fade-in" data-aos-delay="300">
-          "Code is like humor. When you have to explain it, it’s bad." – Cory House
-        </blockquote>
-      </section>
-    </div>
+    <section className="hero" id="home">
+      <p className="eyebrow" data-aos="fade-up">JOHN GARNSEY · DEVELOPER</p>
+      <h1 data-aos="fade-up" data-aos-delay="80">Building thoughtful software <span>with security in mind.</span></h1>
+      <p className="hero-intro" data-aos="fade-up" data-aos-delay="160">
+        I work across software development, information security, and IT infrastructure,
+        bringing analytical problem-solving to practical, user-focused applications.
+      </p>
+      <div className="hero-buttons" data-aos="fade-up" data-aos-delay="240">
+        <a href="#projects" className="btn btn-gradient">Explore my work ↘</a>
+        <a href="#contact" className="text-link">Get in touch ↗</a>
+      </div>
+      <p className="hero-note" data-aos="fade-up" data-aos-delay="320"><span className="status-dot" /> Currently learning, building, and improving</p>
+    </section>
   );
 }
-
 export default Home;

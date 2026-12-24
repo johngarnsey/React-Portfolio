@@ -1,71 +1,37 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import ProjectCard from '../components/projectCard';
-import Header from '../components/header';
-import Footer from '../components/footer';
 import '../styles/projects.css';
 
 function Projects() {
   const [projects, setProjects] = useState([]);
-  const [filteredProjects, setFilteredProjects] = useState([]);
   const [selectedTech, setSelectedTech] = useState('all');
-
   useEffect(() => {
     fetch('/data/projects.json')
-      .then((response) => response.json())
-      .then((data) => {
-        setProjects(data);
-        setFilteredProjects(data);
-      })
+      .then((response) => { if (!response.ok) throw new Error('Could not load projects'); return response.json(); })
+      .then(setProjects)
       .catch((error) => console.error('Error loading projects:', error));
   }, []);
-
-  // Create a unique list of tech stacks, starting with "all"
-  const techStackList = ['all', ...new Set(projects.flatMap(project => project.techStack))];
-
-  // Handler for filtering projects
-  const handleFilterChange = (e) => {
-    const tech = e.target.value;
-    setSelectedTech(tech);
-    if (tech === 'all') {
-      setFilteredProjects(projects);
-    } else {
-      setFilteredProjects(projects.filter(project => project.techStack.includes(tech)));
-    }
-  };
-
+  const techs = ['all', ...new Set(projects.flatMap((project) => project.techStack || []))];
+  const visible = selectedTech === 'all' ? projects : projects.filter((project) => (project.techStack || []).includes(selectedTech));
   return (
-    <div className="projects-page">
-      <main>
-        <h1>My Projects</h1>
-        
-        {/* Filter Component */}
-        <div className="filter-container">
-          <label htmlFor="tech-filter">Filter by tech:</label>
-          <select id="tech-filter" value={selectedTech} onChange={handleFilterChange}>
-            {techStackList.map((tech, index) => (
-              <option key={index} value={tech}>
-                {tech}
-              </option>
-            ))}
-          </select>
+    <section className="projects-page" id="projects">
+      <div className="projects-intro" data-aos="fade-up">
+        <div><p className="eyebrow">SELECTED WORK <span className="section-index">/ 01—03</span></p>
+          <h2>Built to explore.<br /><span>Made to be useful.</span></h2></div>
+        <p className="projects-lede">A selection of projects shaped by curiosity, practical problem-solving, and a growing interest in secure software.</p>
+      </div>
+      {projects.length > 0 && <div className="project-filters" aria-label="Filter projects by technology">
+        <button type="button" className={selectedTech === 'all' ? 'project-filter active' : 'project-filter'} onClick={() => setSelectedTech('all')}>All work <span>{projects.length}</span></button>
+        {techs.filter((tech) => tech !== 'all').map((tech) => <button key={tech} type="button" className={selectedTech === tech ? 'project-filter active' : 'project-filter'} onClick={() => setSelectedTech(tech)}>{tech}</button>)}
+      </div>}
+      <div className="projects-list">{visible.map((project, index) => (
+        <div className="project-reveal" key={project.id} data-aos="fade-up" data-aos-delay={index * 70}>
+          <ProjectCard index={index + 1} title={project.title} description={project.description} techStack={project.techStack} github={project.github} image={project.image} />
         </div>
-
-        {/* Projects Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              title={project.title}
-              description={project.description}
-              techStack={project.techStack}
-              github={project.github}
-              image={project.image}
-            />
-          ))}
-        </div>
-      </main>
-    </div>
+      ))}</div>
+      {projects.length === 0 && <p className="projects-loading">Loading projects…</p>}
+      <div className="projects-outro" data-aos="fade-up"><span>MORE IN PROGRESS</span><i aria-hidden="true" /></div>
+    </section>
   );
 }
-
 export default Projects;
